@@ -1,0 +1,117 @@
+:root {
+  --bg1: #050010;
+  --bg2: #25003a;
+  --accent: #ff00ff;
+  --accent2: #00ffea;
+  --text: #f9f9ff;
+}
+
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: sans-serif;
+  background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+  color: var(--text);
+}
+
+
+
+#app {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  text-align: center;
+  padding-top: 4rem;
+  pointer-events: none;
+}
+
+#app h1 {
+  font-size: 2.4rem;
+  text-transform: lowercase;
+  letter-spacing: 0.2em;
+  animation: title-wiggle 1.2s infinite alternate;
+}
+
+@keyframes title-wiggle {
+  from {
+    transform: translateY(-4px) skewX(-2deg);
+  }
+  to {
+    transform: translateY(4px) skewX(2deg);
+  }
+}
+
+#spawn-btn {
+  pointer-events: auto;
+  margin-top: 1.5rem;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  animation: btn-pulse 1.3s infinite alternate ease-in-out;
+}
+
+#spawn-btn img {
+  width: 180px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+@keyframes btn-pulse {
+  0% {
+    transform: scale(0.95) rotate(-3deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(3deg);
+  }
+  100% {
+    transform: scale(0.98) rotate(-2deg);
+  }
+}
+
+
+#cat-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kitty {
+  position: absolute;
+  width: 130px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 999px;
+  mix-blend-mode: screen;
+  animation: kitty-bounce 0.7s infinite alternate ease-in-out,
+    kitty-spin 0.9s infinite linear;
+}
+
+@keyframes kitty-bounce {
+  from {
+    transform: translate(-20px, -20px) scale(0.8);
+  }
+  to {
+    transform: translate(20px, 20px) scale(1.4);
+  }
+}
+
+@keyframes kitty-spin {
+  0% {
+    filter: hue-rotate(0deg) contrast(1) saturate(1);
+  }
+  50% {
+    filter: hue-rotate(180deg) contrast(3) saturate(5);
+  }
+  100% {
+    filter: hue-rotate(360deg) contrast(2) saturate(3);
+  }
+}
+
